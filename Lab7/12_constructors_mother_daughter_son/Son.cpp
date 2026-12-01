@@ -1,9 +1,9 @@
-// Son.cpp
+// Son.cpp : Implementation of the Son class
 #include "Son.h"
 #include <iostream>
 using namespace std;
 
-// ": Mother(a)" is the initialization list. It picks Mother's int constructor instead of the default one.
+// Parameterized constructor invoking Mother's parameterized constructor via initialization list
 Son::Son(int a) : Mother(a)
 {
    cout << "Son: int parameter\n\n";

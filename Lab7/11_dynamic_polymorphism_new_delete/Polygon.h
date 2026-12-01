@@ -1,13 +1,21 @@
-// Polygon.h : the BASE class. Width and height are protected so derived classes can use them.
+// Polygon.h : Abstract base class with pure virtual Area() and virtual destructor
 #pragma once
 
 class Polygon {
-  protected:                       // like private, BUT derived classes (Rectangle, Triangle) may access them
-    int mWidth;                    // NOTE: the handout was missing the semicolon after mWidth
+  protected:
+    int mWidth;
     int mHeight;
+
   public:
+    // Set width and height of the polygon
     void SetValues(int width, int height);
+
+    // Pure virtual function overridden by derived classes
     virtual int Area() = 0;
+
+    // Print the calculated area using the this pointer
     void PrintArea();
-    virtual ~Polygon() {}          // virtual destructor: needed so delete through a Polygon* cleans up correctly
+
+    // Virtual destructor for proper cleanup of derived objects
+    virtual ~Polygon() {}
 };

@@ -1,4 +1,4 @@
-// main.cpp : dynamic_cast is SAFE: it checks at run time and returns nullptr if the cast is not valid
+// main.cpp : Testing runtime type-casting with dynamic_cast
 #include <iostream>
 #include "Derived.h"
 
@@ -6,26 +6,29 @@ using namespace std;
 
 int main ()
 {
-   Base* pba = new Derived();      // base pointer, but the REAL object is a Derived
-   Base* pbb = new Base();         // base pointer, and the real object is just a Base
+   Base* pba = new Derived();
+   Base* pbb = new Base();
    Derived * pd;
 
-   pd = dynamic_cast<Derived*>(pba);          // valid: pba really points at a Derived
+   // Downcast pba (points to a Derived object)
+   pd = dynamic_cast<Derived*>(pba);
    if (pd == nullptr)
    {
      cout << "Null pointer on first type-cast.\n";
    }
    else
    {
-     cout << "First type-cast succeeded.\n";  // added so you can SEE the success case
+     cout << "First type-cast succeeded.\n";
    }
 
-   pd = dynamic_cast<Derived*>(pbb);          // invalid: pbb points at a plain Base, so the result is nullptr
+   // Downcast pbb (points to a Base object, returns nullptr)
+   pd = dynamic_cast<Derived*>(pbb);
    if (pd == nullptr)
    {
      cout << "Null pointer on second type-cast.\n";
    }
 
+   // Clean up dynamically allocated memory
    delete pba;
    pba = nullptr;
 

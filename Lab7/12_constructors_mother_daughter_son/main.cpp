@@ -1,4 +1,4 @@
-// main.cpp : shows which Mother constructor runs for Daughter and for Son
+// main.cpp : Demonstrates base and derived class constructor execution order
 #include <iostream>
 #include "Daughter.h"
 #include "Son.h"
@@ -7,8 +7,9 @@ using namespace std;
 
 int main ()
 {
-    Daughter theDaughter(1);       // prints: Mother: no parameters / Daughter: int parameter
-    Son theSon(2);                 // prints: Mother: int parameter  / Son: int parameter
+    // Instantiate derived objects to observe base constructor calls
+    Daughter theDaughter(1);
+    Son theSon(2);
 
     return 0;
 }

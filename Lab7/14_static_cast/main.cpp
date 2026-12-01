@@ -1,4 +1,4 @@
-// main.cpp : static_cast does NO run-time check, so the programmer must be sure the cast is safe
+// main.cpp : Testing compile-time type-casting with static_cast
 #include <iostream>
 #include "Derived.h"
 
@@ -6,15 +6,15 @@ using namespace std;
 
 int main ()
 {
-   Base* pBase = new Base();       // the real object is only a Base
+   Base* pBase = new Base();
 
-   // Compiles fine, but pDerived points at an object that is NOT a full Derived.
-   // That is dangerous if you USE pDerived (for example to read 'a'), so here we never use it.
+   // Downcast using static_cast without runtime type checking
    Derived* pDerived = static_cast<Derived*>(pBase);
-   (void)pDerived;                 // tells the compiler "I know it is unused"
+   (void)pDerived;
 
    cout << "static_cast compiled and ran. It did not warn us the cast was unsafe." << endl;
 
+   // Free dynamically allocated memory
    delete pBase;
    pBase = nullptr;
 

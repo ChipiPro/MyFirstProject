@@ -1,10 +1,13 @@
-// Rectangle.h
+// Rectangle.h : Derived class inheriting publicly from Polygon
 #pragma once
 
 #include "Polygon.h"
 
-class Rectangle : public Polygon {   // public inheritance: Rectangle IS-A Polygon
+class Rectangle : public Polygon {
   public:
-    Rectangle(int width, int height);   // lets us write new Rectangle(4,5)
-    int Area() override;       // override = I promise this replaces a virtual function of the base class
+    // Constructor initializing width and height
+    Rectangle(int width, int height);
+
+    // Override the pure virtual Area function from Polygon
+    int Area() override;
 };

@@ -1,9 +1,11 @@
-// Base.cpp
+// Base.cpp : Implementation of the Base class
 #include "Base.h"
 
+// Virtual destructor
 Base::~Base() { }
 
-void Base::DummyFunction()         // the handout was missing the () after DummyFunction
+// Virtual function enabling polymorphic behavior
+void Base::DummyFunction()
 {
 
 }

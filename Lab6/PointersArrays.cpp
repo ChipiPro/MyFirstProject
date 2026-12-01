@@ -3,7 +3,7 @@
 using namespace std;
 
 int main() {
-    int numbersArray;
+    int numbersArray[5];
 
     int * pPointer = nullptr;
 
@@ -16,7 +16,7 @@ int main() {
     *pPointer = 20;
 
     // Assign the address of the third element to the pointer
-    pPointer = &numbersArray;
+    pPointer = &numbersArray[2];
     *pPointer = 30;
 
     // Assign the address of the fourth element using pointer arithmetic

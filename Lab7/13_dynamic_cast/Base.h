@@ -1,9 +1,12 @@
-// Base.h
+// Base.h : Declaration of the polymorphic Base class
 #pragma once
 
 class Base {
   public:
-    virtual ~Base();               // virtual destructor, so deleting through a Base* is safe
+    // Virtual destructor for safe deletion through a Base pointer
+    virtual ~Base();
+
   private:
-    virtual void DummyFunction();  // at least one virtual function makes Base "polymorphic",
-};                                 // which dynamic_cast needs
+    // Virtual function required to make Base polymorphic for dynamic_cast
+    virtual void DummyFunction();
+};
